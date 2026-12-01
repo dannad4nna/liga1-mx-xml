@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <!-- Tipos simples -->
+  <xs:simpleType name="golesType">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:maxInclusive value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="porcentajeType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="minutoType">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:maxInclusive value="130"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Tipos complejos -->
+  <xs:complexType name="equipoType">
+    <xs:sequence>
+      <xs:element name="nombre" type="xs:string"/>
+      <xs:element name="goles" type="golesType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="parType">
+    <xs:attribute name="local" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="visitante" type="xs:nonNegativeInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="golType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="minuto" type="minutoType" use="required"/>
+        <xs:attribute name="equipo" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="estadisticasType">
+    <xs:sequence>
+      <xs:element name="posesionLocal" type="porcentajeType"/>
+      <xs:element name="posesionVisitante" type="porcentajeType"/>
+      <xs:element name="tiros" type="parType"/>
+      <xs:element name="tirosAPuerta" type="parType"/>
+      <xs:element name="faltas" type="parType"/>
+      <xs:element name="amarillas" type="parType"/>
+      <xs:element name="rojas" type="parType"/>
+      <xs:element name="esquinas" type="parType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="partidoType">
+    <xs:sequence>
+      <xs:element name="estadio" type="xs:string"/>
+      <xs:element name="local" type="equipoType"/>
+      <xs:element name="visitante" type="equipoType"/>
+      <xs:element name="detalleGoles" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="gol" type="golType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="estadisticas" type="estadisticasType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="jornadaType">
+    <xs:sequence>
+      <xs:element name="partido" type="partidoType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="numero" type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="fecha" type="xs:date" use="required"/>
+  </xs:complexType>
+
+  <!-- Elemento raíz -->
+  <xs:element name="resultados">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="jornada" type="jornadaType" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="liga" type="xs:string" use="required"/>
+      <xs:attribute name="temporada" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

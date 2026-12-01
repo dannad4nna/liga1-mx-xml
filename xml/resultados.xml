@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="../xsd/resultados.xsd"
+            liga="Liga MX" temporada="Apertura 2026">
+  <jornada numero="11" fecha="2026-09-27">
+    <partido id="1">
+      <estadio>Estadio Ejemplo</estadio>
+      <local>
+        <nombre>Equipo A</nombre>
+        <goles>2</goles>
+      </local>
+      <visitante>
+        <nombre>Equipo B</nombre>
+        <goles>1</goles>
+      </visitante>
+      <detalleGoles>
+        <gol minuto="23" equipo="Equipo A">Jugador Uno</gol>
+        <gol minuto="55" equipo="Equipo B">Jugador Dos</gol>
+        <gol minuto="78" equipo="Equipo A">Jugador Tres</gol>
+      </detalleGoles>
+      <estadisticas>
+        <posesionLocal>54</posesionLocal>
+        <posesionVisitante>46</posesionVisitante>
+        <tiros local="12" visitante="9"/>
+        <tirosAPuerta local="5" visitante="3"/>
+        <faltas local="11" visitante="14"/>
+        <amarillas local="2" visitante="3"/>
+        <rojas local="0" visitante="1"/>
+        <esquinas local="6" visitante="4"/>
+      </estadisticas>
+    </partido>
+  </jornada>
+</resultados>
